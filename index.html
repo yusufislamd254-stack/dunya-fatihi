@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Dünya Fatihi 1</title>
+<title>Dünya Fatihi 1 | Krallığın Yükselişi</title>
 <meta name="claude:search" content="Dokunmatik kontrollü 3D aksiyon oyunu, ilk bölüm. Kılıç al, haydutlarla savaş, köylüleri kurtar, asker topla ve terk edilmiş kaleyi ele geçir. Türkçe üçüncü şahıs macera oyunu.">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Grenze+Gotisch:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#14181c;--bone:#f0e6d0;--gold:#d9a441;--blood:#b8362c;--moss:#5d7a3a}
-html,body{margin:0;height:100%;overflow:hidden;background:var(--ink);color:var(--bone);font:500 15px Alegreya,serif;touch-action:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--ink);color:var(--bone);font:500 15px Alegreya,serif;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{display:block}
 div,button{box-sizing:border-box}
 #top{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top,0px));pointer-events:none;text-shadow:0 1px 3px #000}
@@ -38,16 +38,34 @@ h1{font:700 46px 'Grenze Gotisch',serif;margin:0;color:var(--gold)}
 #cover #load{justify-content:flex-end;padding-bottom:24px;margin:0}
 #load h1,#menu h1{display:none}
 #cover{justify-content:flex-end}#cover>#menu,#cover>#about{align-self:center}
+
+#v2hud{position:fixed;right:12px;top:12px;display:flex;align-items:flex-start;gap:10px;pointer-events:none;z-index:3;text-shadow:0 2px 4px #000}
+.hudtop{display:flex;gap:7px}.hudtop div{min-width:48px;padding:6px 9px;background:#111c;border:1px solid #d9a441;border-radius:7px;text-align:center}.hudtop small{display:block;color:#d9a441;font:700 9px Arial;letter-spacing:1px}.hudtop b{font:700 17px Alegreya,serif}
+.minimap{width:104px;height:104px;padding:4px;background:#111d;border:1px solid #d9a441;border-radius:9px;position:relative}.minimap canvas{width:100%;height:100%;border-radius:5px}.minimap span{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:700 9px Arial;color:#fff;text-shadow:0 1px 3px #000}
+.stamina{position:fixed;left:12px;top:62px;width:120px;font:700 9px Arial;color:#f0e6d0;letter-spacing:1px}.stamina i{display:block;height:6px;border:1px solid #d9a441;background:#111b;border-radius:8px;margin-top:3px;overflow:hidden}.stamina i b{display:block;width:100%;height:100%;background:#8bb45b}
+#skill{width:76px;height:76px;right:116px;bottom:calc(112px + env(safe-area-inset-bottom,0px));font-size:12px;background:#6b3424;line-height:1.1}#skill:disabled{opacity:.4}
+#pause{width:42px;height:42px;right:12px;top:calc(118px + env(safe-area-inset-top,0px));font-size:19px}
+#pausepanel{position:fixed;inset:0;background:#080d11dd;z-index:10;display:grid;place-items:center;text-align:center;padding:20px}#pausepanel[hidden]{display:none}#pausepanel section{width:min(90%,340px);padding:26px;background:#1b2225;border:2px solid #d9a441;border-radius:14px;box-shadow:0 15px 60px #000}#pausepanel h2{font:700 28px 'Grenze Gotisch',serif;color:#d9a441;margin:0}#pausepanel p{color:#e8ddc8}#pausepanel button{display:block;width:100%;margin:10px 0 0;padding:12px;background:#8c3028;color:#fff;border:1px solid #d9a441;border-radius:7px;font:700 16px Alegreya,serif}
+#cover>div:not(#load){box-shadow:0 18px 70px #000a;backdrop-filter:blur(5px)}#cover h1{font-size:clamp(42px,8vw,66px);text-shadow:0 3px 0 #563b1b,0 8px 25px #000;letter-spacing:1px}
+#menu:after{content:"SÜRÜM 1.0  •  YUSUF İSLAM DENİZ";display:block;margin-top:14px;color:#d9a441;font:700 10px Arial;letter-spacing:2px}
+#cover button{box-shadow:0 5px 0 #5b211c,0 10px 22px #0008;transition:transform .12s,filter .12s}
+#cover button:active{transform:translateY(3px);filter:brightness(1.2)}
+@media(max-width:600px){#v2hud{right:8px;top:8px;gap:5px}.hudtop{gap:4px}.hudtop div{min-width:39px;padding:5px}.hudtop b{font-size:14px}.minimap{width:82px;height:82px}.stamina{top:58px;width:100px}#pause{top:105px}}
+
 </style></head><body>
-<div id="w"><div id="top"><div id="hp"><i></i></div><div id="goal"><span id="gt"></span></div></div><div id="arrow">▲</div>
+<div id="w"><div id="top"><div id="playerHud"><span id="playerNameHud">Oyuncu</span><div id="hp"><i></i></div></div><div id="goal"><span id="gt"></span></div></div><div id="arrow">▲</div>
 <div id="joy"><i></i></div>
 <button class="btn" id="atk">Vur</button><button class="btn" id="dod">Kaç</button><button class="btn" id="use">Konuş</button><button class="btn" id="snd">♪</button>
 <div id="box"></div>
-<div id="cover"><div id="load"><h1>Dünya Fatihi 1</h1><p>Yükleniyor...</p><span><i></i></span></div><div id="menu" hidden><h1>Dünya Fatihi 1</h1><button id="go">Oyuna başla</button> <button id="ab">Hakkında</button></div><div id="about" hidden><p><b>Yapımcı: Yusuf İslam Deniz</b></p><p>Şövalye Ömer Asaf köyüne döner. Demirci Yusuf, köylülerin Barbar Resul tarafından kaçırılıp ormanda tutsak edildiğini söyler. Ömer kılıcını alır, barbarları yener ve Hasret’i kurtarır. Hasret kalenin ele geçirildiğini haber verip askeri olmak ister. Ömer kabul eder; kaleyi ve köyünü kurtarmaya gider.</p><button id="back">Geri</button> <button id="reset">Baştan başla</button></div></div></div>
+<div id="v2hud"><div class="hudtop"><div><small>SEVİYE</small><b id="lvl">1</b></div><div><small>ALTIN</small><b id="gold">120</b></div><div><small>ŞÖHRET</small><b id="fame">0</b></div></div><div class="minimap"><canvas id="map" width="160" height="160"></canvas><span>HARİTA</span></div><div class="stamina"><span>DAYANIKLILIK</span><i><b id="stam"></b></i></div></div>
+<button class="btn" id="skill">ÖZEL<br>GÜÇ</button><button class="btn" id="pause">Ⅱ</button>
+<div id="pausepanel" hidden><section><h2>Oyun duraklatıldı</h2><p>Krallığın kaderi seni bekliyor.</p><button id="resume">Devam et</button><button id="restart2">Bölümü yeniden başlat</button></section></div>
+<div id="cover"><div id="load"><h1>Dünya Fatihi 1</h1><p>KRALLIĞIN KADERİ SENİN ELİNDE</p><span><i></i></span></div><div id="menu" hidden><h1>Dünya Fatihi 1</h1><button id="go">Yeni oyun / Devam et</button> <button id="menuShop">Dükkan</button> <button id="ab">Hakkında</button></div><div id="about" hidden><p><b>Yapımcı: Yusuf İslam Deniz</b></p><p><b>İLK BÖLÜM · 3D AKSİYON MACERA</b></p><p>Şövalye Ömer Asaf köyüne döner. Demirci Yusuf, köylülerin Barbar Resul tarafından kaçırılıp ormanda tutsak edildiğini söyler. Ömer kılıcını alır, barbarları yener ve Hasret’i kurtarır. Hasret kalenin ele geçirildiğini haber verip askeri olmak ister. Ömer kabul eder; kaleyi ve köyünü kurtarmaya gider.</p><button id="back">Geri</button> <button id="reset">Baştan başla</button></div></div></div>
+<div id="nameModal" hidden><section><h2>Oyuncu adını belirle</h2><p>Bu isim maceran boyunca karakterinin üzerinde ve can göstergesinin yanında görünecek.</p><input id="playerNameInput" maxlength="16" autocomplete="nickname" placeholder="Oyuncu ismini yaz"/><button id="savePlayerName">Maceraya başla</button></section></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-let ch=1;try{ch=Math.min(4,Math.max(1,+localStorage.getItem('df_bolum')||1))}catch(e){}
-const save=n=>{try{localStorage.setItem('df_bolum',n)}catch(e){}};
+let ch=1;try{ch=Math.min(4,Math.max(1,+localStorage.getItem('df1_bolum')||1))}catch(e){}
+const save=n=>{try{localStorage.setItem('df1_bolum',n)}catch(e){}};
 const Y='Demirci Yusuf',O='Şövalye Ömer Asaf',H='Hasret';
 const ST=[{a:[[O,'Yıllar sonra köyüme döndüm. Demirci Yusuf beni bekliyor olmalı.']],
 y:[[Y,'Hoş geldin şövalye Ömer Asaf! Köyümüz zor durumda.'],[Y,'Barbarlar köylüleri kaçırdı, ormanda tutsak tutuyorlar.'],[O,'Kılıcımı ver Yusuf Usta. Hemen ormana gidiyorum.']],
@@ -176,7 +194,7 @@ const o=u.n%2===1,[x0,z0,w0,x1,z1,w1]=o?[-3.1,-1,-.45,-.1,.7,.45]:[-2.7,-.7,-.6,
 if(p<.3){const k=E(p/.3);x=L(rest,x0,k);z=z0*k;tw=w0*k}else if(p<.7){const k=E((p-.3)/.4);x=L(x0,x1,k);z=L(z0,z1,k);tw=L(w0,w1,k);sw=1.1*k;g.trail.visible=true;if(o)g.th.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(new T.Vector3(0,0,1),new T.Vector3(-.6,.8,0),new T.Vector3(-.8,-.6,0)));else g.th.rotation.set(Math.PI/2,0,0);g.trail.rotation.z=o?L(1.9,-.7,k):L(2.7,.2,k);g.trail.material.opacity=.75*Math.sin(Math.PI*k)}else{const k=E((p-.7)/.3);x=L(x1,rest,k);z=L(z1,0,k);tw=L(w1,0,k);sw=1.1*(1-k)}}
 arm.rotation.set(x,0,z);g.b.rotation.y=tw;g.sw.rotation.x=sw}
 function ai(u,t,range,speed,dt){const p=u.g.position,d=p.distanceTo(t);face(u.g,t);if(d>range){move(u.g,(t.x-p.x)/d*speed*dt,(t.z-p.z)/d*speed*dt);return true}return false}
-function hurt(e,n){e.hp-=n;tone(190,.12,'square',.14,70);tone(1800,.09,'triangle',.08,900);move(e.g,Math.sin(P.g.rotation.y)*.4,Math.cos(P.g.rotation.y)*.4);if(e.hp<=0){S.remove(e.g);enemies.splice(enemies.indexOf(e),1);P.hp=Math.min(100,P.hp+12)}}
+function hurt(e,n){e.hp-=n;tone(190,.12,'square',.14,70);tone(1800,.09,'triangle',.08,900);move(e.g,Math.sin(P.g.rotation.y)*.4,Math.cos(P.g.rotation.y)*.4);if(e.hp<=0){S.remove(e.g);enemies.splice(enemies.indexOf(e),1);P.hp=Math.min(maxHealth,P.hp+12)}}
 let time=0;
 let ac,out,mt,beat=0;
 function tone(f,d,type='square',v=.12,to=0,delay=0){if(!ac)return;const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d)}
@@ -193,11 +211,11 @@ const fx=-Math.sin(yaw),fz=-Math.cos(yaw);let mx=fx*-jy-fz*jx,mz=fz*-jy+fx*jx;co
 if(moving){P.g.rotation.y=Math.atan2(mx,mz);moved+=dt}
 dcd-=dt;if(dash>0){dash-=dt;move(P.g,Math.sin(P.g.rotation.y)*18*dt,Math.cos(P.g.rotation.y)*18*dt)}else if(moving)move(P.g,mx*7*dt,mz*7*dt);
 if(step==0&&moved>1.5&&turned>.6){step=1;say([['Demirci Yusuf','Güzel. Sarı ok seni hedefe götürür.']])}
-if(P.atk>0){P.atk-=dt;if(!P.hit&&P.atk<.3){P.hit=true;for(const e of[...enemies]){const x=e.g.position.x-P.g.position.x,z=e.g.position.z-P.g.position.z,d=Math.hypot(x,z);if(d<(e.boss?3.6:2.9)&&(x*Math.sin(P.g.rotation.y)+z*Math.cos(P.g.rotation.y))/d>.3)hurt(e,22)}}}
+if(P.atk>0){P.atk-=dt;if(!P.hit&&P.atk<.3){P.hit=true;for(const e of[...enemies]){const x=e.g.position.x-P.g.position.x,z=e.g.position.z-P.g.position.z,d=Math.hypot(x,z);if(d<(e.boss?3.6:2.9)&&(x*Math.sin(P.g.rotation.y)+z*Math.cos(P.g.rotation.y))/d>.3)hurt(e,22+weaponLevel*9)}}}
 anim(P,moving,dt);
 for(const e of[...enemies]){const t=closest(e.g.position,[P,...allies],15)||(e.hp<e.max?P:null);let m=false;e.cd-=dt;
 if(t&&(step>=3)){m=ai(e,t.g.position,e.boss?2.6:2,e.boss?3.2:3.6,dt);if(!m&&e.cd<=0&&e.atk<=0){e.atk=e.dur=.8;e.cd=e.boss?1.6:1.9;e.hit=false}}
-if(e.atk>0){e.atk-=dt*(e.atk>.45?.8:1);if(!e.hit&&e.atk<.2){e.hit=true;if(t===P&&dash<=0&&P.g.position.distanceTo(e.g.position)<(e.boss?3.4:2.7))(P.hp-=e.dmg,tone(110,.25,'sawtooth',.2,55))}}anim(e,m,dt)}
+if(e.atk>0){e.atk-=dt*(e.atk>.45?.8:1);if(!e.hit&&e.atk<.2){e.hit=true;if(t===P&&dash<=0&&P.g.position.distanceTo(e.g.position)<(e.boss?3.4:2.7))(P.hp-=Math.max(3,e.dmg-armorLevel*3),tone(110,.25,'sawtooth',.2,55))}}anim(e,m,dt)}
 allies.forEach((a,i)=>{const e=closest(a.g.position,enemies,11);let m=false;a.cd-=dt;
 if(e){m=ai(a,e.g.position,e.boss?2.6:2,5,dt);if(!m&&a.cd<=0){a.atk=a.dur=.6;a.cd=1.5;hurt(e,9)}}else{const o=(i-1)*2,t=P.g.position.clone();t.x+=fz*-o-fx*2.5;t.z+=fx*o-fz*2.5;if(a.g.position.distanceTo(t)>1.2)m=ai(a,t,1,a.g.position.distanceTo(t)>8?9:6,dt)}
 if(a.atk>0)a.atk-=dt;anim(a,m,dt)});
@@ -208,8 +226,240 @@ if(!closest(P.g.position,enemies,12))P.hp=Math.min(100,P.hp+4*dt)}
 const clock=new T.Clock();
 (function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);if(run&&!lines.length&&box_.style.display!='block')update(dt);
 const p=P.g.position;C.position.set(p.x+Math.sin(yaw)*8,5,p.z+Math.cos(yaw)*8);C.lookAt(p.x,1.8,p.z);
-$('hp').firstChild.style.width=Math.max(0,P.hp)+'%';$('gt').textContent=goals[step]+(step==3||step==6?` (${enemies.length} kaldı)`:'');
+$('hp').firstChild.style.width=Math.max(0,Math.min(100,P.hp/maxHealth*100))+'%';$('gt').textContent=goals[step]+(step==3||step==6?` (${enemies.length} kaldı)`:'');
 const t=target(),ar=$('arrow');ar.style.visibility=t?'visible':'hidden';if(t)ar.style.transform=`rotate(${yaw+Math.atan2(t.x-p.x,p.z-t.z)}rad)`;
 const a=run&&box_.style.display!='block'&&action();$('use').style.display=a?'block':'none';if(a)$('use').textContent=a[0];
 flames.forEach((f,i)=>f.scale.y=1+Math.sin(performance.now()/90+i)*.25);enemies.forEach(tag);R.render(S,C)})();
-</script></body></html>
+</script>
+<script>
+
+// DÜNYA FATİHİ 1 – ek oyun sistemleri
+let v2Gold=120,v2Fame=0,v2Stamina=100,v2SkillCd=0,v2Paused=false,v2Xp=0;
+const skillBtn=$('skill'),pauseBtn=$('pause'),pausePanel=$('pausepanel');
+function refreshV2(){ $('gold').textContent=v2Gold; $('fame').textContent=v2Fame; $('lvl').textContent=1+Math.floor(v2Xp/100); $('stam').style.width=v2Stamina+'%'; skillBtn.disabled=v2SkillCd>0; skillBtn.innerHTML=v2SkillCd>0?`BEKLE<br>${Math.ceil(v2SkillCd)} sn`:'ÖZEL<br>GÜÇ'; }
+function useSkill(){if(!run||v2Paused||v2SkillCd>0||!P.g.sw.visible)return;v2SkillCd=9;v2Stamina=Math.max(0,v2Stamina-22);tone(120,.5,'sawtooth',.18,520);tone(70,.55,'sine',.18,35,.08);const burst=new T.Mesh(new T.RingGeometry(.5,5.5,36),new T.MeshBasicMaterial({color:0xffc65a,transparent:true,opacity:.85,side:T.DoubleSide,depthWrite:false}));burst.rotation.x=-Math.PI/2;burst.position.copy(P.g.position);burst.position.y=.16;S.add(burst);let age=0;const animate=()=>{age+=.045;burst.scale.setScalar(1+age*1.5);burst.material.opacity=Math.max(0,.85-age*.8);if(age<1)requestAnimationFrame(animate);else S.remove(burst)};animate();for(const e of [...enemies])if(P.g.position.distanceTo(e.g.position)<6){hurt(e,48);v2Fame+=5;v2Xp+=12}refreshV2();}
+skillBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();useSkill()});
+pauseBtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!run)return;v2Paused=true;pausePanel.hidden=false;jx=jy=0;stick(0,0)});
+$('resume').onclick=()=>{v2Paused=false;pausePanel.hidden=true};
+$('restart2').onclick=()=>location.reload();
+// Mini harita: keşif alanı, oyuncu, düşmanlar ve kale yönü
+const mapctx=$('map').getContext('2d');
+function drawMap(){const c=mapctx;c.clearRect(0,0,160,160);c.fillStyle='#263c2d';c.fillRect(0,0,160,160);c.strokeStyle='#a88c5c';c.lineWidth=9;c.beginPath();c.moveTo(80,148);c.lineTo(80,105);c.lineTo(56,78);c.lineTo(80,45);c.lineTo(80,12);c.stroke();c.fillStyle='#476c83';c.fillRect(5,5,17,150);c.fillStyle='#9a968d';c.fillRect(55,8,50,18);c.fillRect(48,17,8,32);c.fillRect(104,17,8,32);c.fillStyle='#d8c7a0';c.fillRect(56,104,48,37);c.fillStyle='#d9a441';c.beginPath();c.arc(80,132,4,0,Math.PI*2);c.fill();
+const p=P.g.position;const px=80+p.x*1.15,pz=132+(p.z-7)*.85;c.fillStyle='#fff';c.beginPath();c.arc(Math.max(5,Math.min(155,px)),Math.max(5,Math.min(155,pz)),4,0,Math.PI*2);c.fill();for(const e of enemies){const x=80+e.g.position.x*1.15,z=132+(e.g.position.z-7)*.85;if(x>2&&x<158&&z>2&&z<158){c.fillStyle=e.boss?'#ff4b38':'#e7a14b';c.fillRect(x-2,z-2,4,4)}}}
+// Masaüstü klavye desteği
+const keys={};addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key===' '){e.preventDefault();$('atk').dispatchEvent(new PointerEvent('pointerdown'))}if(e.key.toLowerCase()==='q')useSkill();if(e.key==='Escape'&&run){v2Paused=!v2Paused;pausePanel.hidden=!v2Paused}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+const baseUpdate=update;
+update=function(dt){if(v2Paused)return;const kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),ky=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);if(kx||ky){const len=Math.hypot(kx,ky);jx=kx/len;jy=ky/len;stick(jx,jy)}else if(!jid){jx=0;jy=0;stick(0,0)}baseUpdate(dt);v2SkillCd=Math.max(0,v2SkillCd-dt);v2Stamina=Math.min(100,v2Stamina+dt*5);refreshV2();};
+const oldHurt=hurt;hurt=function(e,n){const before=e.hp;oldHurt(e,n);if(before>0&&e.hp<=0){v2Gold+=18;v2Fame+=10;v2Xp+=25;refreshV2()}};
+const oldFinish=finish;finish=function(){v2Gold+=100;v2Fame+=50;v2Xp+=100;refreshV2();oldFinish()};
+setInterval(()=>{if(run&&!v2Paused)drawMap()},180);refreshV2();
+
+
+</script>
+
+<style>
+#v2hud{position:fixed;top:10px;left:10px;right:10px;pointer-events:none;z-index:3;text-shadow:0 2px 4px #000}
+.hudtop{display:flex;gap:7px}.hudtop>div{min-width:58px;padding:5px 9px;background:#111c;border:1px solid #c99b43;border-radius:7px;display:flex;flex-direction:column;text-align:center}.hudtop small{font:11px Arial;color:#d7c49d}.hudtop b{font: bold 17px Arial;color:#ffd47b}
+.minimap{position:fixed;right:10px;top:66px;width:112px;height:112px;border:2px solid #d9a441;border-radius:9px;overflow:hidden;background:#14231caa}.minimap canvas{width:100%;height:100%}.minimap span{position:absolute;bottom:2px;left:0;right:0;text-align:center;font:9px Arial;color:#fff;background:#0008}
+.stamina{position:fixed;top:66px;left:10px;width:130px;font:10px Arial;color:#fff}.stamina i{display:block;height:7px;border:1px solid #d9a441;background:#111;border-radius:5px;overflow:hidden}.stamina b{display:block;height:100%;width:100%;background:#58a9a0}
+#skill{right:18px;bottom:calc(128px + env(safe-area-inset-bottom,0px));width:76px;height:76px;background:#73521a}
+#pause{left:10px;top:115px;width:42px;height:42px;border-radius:10px}
+#pausepanel{position:fixed;inset:0;z-index:20;background:#080b0de8;display:flex;align-items:center;justify-content:center;padding:20px}#pausepanel[hidden]{display:none}#pausepanel section,#armory section{width:min(92vw,380px);padding:22px;background:#1b211f;border:2px solid #d9a441;border-radius:14px;text-align:center;box-shadow:0 12px 50px #000}
+#pausepanel button,#armory button,.menuBtn{padding:11px 16px;margin:6px;border:1px solid #d9a441;border-radius:7px;background:#71332b;color:#fff4dd;font:bold 15px Arial}
+#armory{position:fixed;inset:0;z-index:19;background:#080b0de8;display:none;align-items:center;justify-content:center;padding:16px}#armory.open{display:flex}#armory h2{color:#e8bd62;margin:0 0 10px}#armory p{font:14px Arial;line-height:1.5;color:#eee}
+#armory .item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff22;text-align:left}#armory .item span{font:14px Arial}#armory button{white-space:nowrap;font-size:12px;margin:0;padding:8px}
+#shopbtn{position:fixed;left:10px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:62px;height:52px;border-radius:12px;border:1px solid #d9a441;background:#18231edb;color:#ffe2a3;font:bold 12px Arial;z-index:4}
+#toast{position:fixed;left:50%;top:23%;transform:translateX(-50%);z-index:25;background:#171b19ed;border:1px solid #d9a441;border-radius:9px;padding:10px 16px;color:#ffe4a8;font: bold 14px Arial;display:none;text-align:center;max-width:85vw}
+#box{z-index:8;cursor:pointer}
+@media(min-width:700px){#atk{right:35px;bottom:35px}#dod{right:140px;bottom:40px}#skill{right:48px;bottom:145px}#joy{left:38px;bottom:38px}.minimap{width:150px;height:150px}}
+</style>
+<button id="shopbtn">⚒<br>CEPHANE</button>
+<div id="toast"></div>
+<div id="armory"><section><h2>KRALİYET CEPHANESİ</h2><p id="armoryinfo">Altın: 120</p>
+<div class="item"><span>Keskin kılıç<br><small>Her seviyede saldırı +9</small></span><button id="buySword">Geliştir · 80</button></div>
+<div class="item"><span>Güçlü zırh<br><small>Gelen hasar azalır</small></span><button id="buyArmor">Geliştir · 90</button></div>
+<div class="item"><span>Şifa iksiri<br><small>Canını 45 yeniler</small></span><button id="buyPotion">İksir · 35</button></div>
+<div class="item"><span>Asker takviyesi<br><small>Yanına bir savaşçı katılır</small></span><button id="buySoldier">Asker · 120</button></div>
+<button id="closeArmory">Savaşa dön</button></section></div>
+<script>
+// Dünya Fatihi 1 – kalıcı gelişim, ekipman ve erişilebilir kontrol iyileştirmeleri
+let weaponLevel=0,armorLevel=0,maxHealth=100,potions=0;
+const toastEl=document.getElementById('toast');let toastTimer;
+function toast(msg){toastEl.textContent=msg;toastEl.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.style.display='none',2300)}
+function persistProgress(){try{localStorage.setItem('df1_gear',JSON.stringify({weaponLevel,armorLevel,maxHealth,v2Gold,v2Fame,v2Xp}))}catch(e){}}
+try{const g=JSON.parse(localStorage.getItem('df1_gear')||'{}');weaponLevel=Math.max(0,Math.min(8,g.weaponLevel|0));armorLevel=Math.max(0,Math.min(6,g.armorLevel|0));maxHealth=Math.max(100,Math.min(160,g.maxHealth|0));v2Gold=Math.max(0,g.v2Gold??v2Gold);v2Fame=Math.max(0,g.v2Fame??0);v2Xp=Math.max(0,g.v2Xp??0);P.hp=maxHealth}catch(e){}
+const armory=document.getElementById('armory'),shopbtn=document.getElementById('shopbtn');
+function armoryRefresh(){document.getElementById('armoryinfo').textContent=`Altın: ${v2Gold}  ·  Kılıç: ${weaponLevel}  ·  Zırh: ${armorLevel}`;document.getElementById('buySword').textContent=weaponLevel>=8?'MAKSİMUM':'Geliştir · '+(80+weaponLevel*55);document.getElementById('buyArmor').textContent=armorLevel>=6?'MAKSİMUM':'Geliştir · '+(90+armorLevel*60);document.getElementById('buyPotion').textContent='İksir · 35';document.getElementById('buySoldier').textContent='Asker · 120';}
+function buy(cost,fn){if(v2Gold<cost){toast('Yeterli altının yok!');return}v2Gold-=cost;fn();persistProgress();refreshV2();armoryRefresh();toast('Ekipman hazır. Savaşa devam!')}
+shopbtn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!run)return;v2Paused=true;jx=jy=0;stick(0,0);armory.classList.add('open');armoryRefresh()});
+document.getElementById('closeArmory').onclick=()=>{armory.classList.remove('open');v2Paused=false};
+document.getElementById('buySword').onclick=()=>{if(weaponLevel>=8)return toast('Kılıç en yüksek seviyede.');buy(80+weaponLevel*55,()=>weaponLevel++)};
+document.getElementById('buyArmor').onclick=()=>{if(armorLevel>=6)return toast('Zırh en yüksek seviyede.');buy(90+armorLevel*60,()=>armorLevel++)};
+document.getElementById('buyPotion').onclick=()=>buy(35,()=>{potions++;P.hp=Math.min(maxHealth,P.hp+45);toast('Şifa iksiri kullanıldı.')});
+document.getElementById('buySoldier').onclick=()=>buy(120,()=>{if(!run||step<6){v2Gold+=120;toast('Asker takviyesi kale savaşında açılır.');return}const g=human(0x4d7c80,0x8b95a1,P.g.position.x+(Math.random()-.5)*2,P.g.position.z+2,{sword:1,cape:0x263d54});allies.push(unit(g,120,{dmg:12}));toast('Yeni asker birliğine katıldı!')});
+// İksir için ek dokunma: iki kez hızlıca cephe butonuna dokunmak yerine dükkândan alınır.
+const oldFinish2=finish;finish=function(){persistProgress();oldFinish2()};
+const oldRefresh2=refreshV2;refreshV2=function(){oldRefresh2();persistProgress()};
+// Sahne kalitesi: gölgeler, ton eşleme ve daha yumuşak ışık.
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
+sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-85;sun.shadow.camera.right=85;sun.shadow.camera.top=85;sun.shadow.camera.bottom=-180;
+S.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+// Klavye ile etkileşim ve savaş kontrolleri
+addEventListener('keydown',e=>{if(e.repeat)return;if(e.key.toLowerCase()==='e'){const a=action();if(a)a[1]()}if(e.key.toLowerCase()==='i'&&run){v2Paused=true;armory.classList.add('open');armoryRefresh()}if(e.key.toLowerCase()==='h'&&potions>0&&run){potions--;P.hp=Math.min(maxHealth,P.hp+45);toast('Şifa iksiri kullanıldı.')}});
+// Duraklatma penceresi kapalıyken oyunun güncelleme döngüsü devam etmesin.
+const oldUpdate2=update;update=function(dt){if(armory.classList.contains('open'))return;oldUpdate2(dt);P.hp=Math.min(P.hp,maxHealth);};
+// Ekran boyutu değişince mini harita ve joystick yerleşimini koru.
+addEventListener('orientationchange',()=>setTimeout(()=>{size();},250));
+armoryRefresh();refreshV2();
+</script>
+
+
+<style>
+/* Son arayüz düzeni: telefon ekranında çakışmayan kontroller */
+#playerHud{display:flex;align-items:center;gap:8px;width:min(64vw,300px)}
+#playerNameHud{display:inline-block;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:4px 9px;border:1px solid #d9a441;border-radius:7px;background:#101710dc;color:#ffe0a0;font:bold 13px Arial}
+#hp{width:clamp(105px,34vw,190px);height:14px;flex:1}
+#goal{max-width:min(68vw,330px);font-size:14px;background:#101710a8;padding:3px 7px;border-radius:5px}
+#atk{right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:76px;height:76px}
+#dod{right:98px;bottom:calc(23px + env(safe-area-inset-bottom,0px));width:60px;height:60px}
+#skill{right:18px;bottom:calc(106px + env(safe-area-inset-bottom,0px));width:68px;height:68px}
+#use{right:96px;bottom:calc(105px + env(safe-area-inset-bottom,0px));width:62px;height:62px}
+#pause{left:auto;right:62px;top:10px;width:42px;height:42px;border-radius:10px}
+#shopbtn{display:none!important}
+#menu{display:flex;flex-direction:column;align-items:center;gap:4px}
+#menu button{min-width:190px;margin-top:10px}
+#menuShop{background:#586c35!important}
+#nameModal{position:fixed;inset:0;z-index:40;background:#080b0df2;display:flex;align-items:center;justify-content:center;padding:22px;text-align:center}
+#nameModal[hidden]{display:none!important}
+#nameModal section{width:min(92vw,360px);padding:25px 20px;background:#1b211f;border:2px solid #d9a441;border-radius:15px;box-shadow:0 18px 60px #000}
+#nameModal h2{margin:0;color:#e8bd62;font:700 29px 'Grenze Gotisch',serif}
+#nameModal p{color:#eee2ca;line-height:1.4}
+#nameModal input{box-sizing:border-box;width:100%;padding:13px;border-radius:8px;border:1px solid #d9a441;background:#101614;color:#fff;font:16px Arial;outline:none;user-select:text}
+#nameModal button{width:100%;margin-top:13px;padding:13px;border:1px solid #e6bd66;border-radius:8px;background:#8c3028;color:#fff4dd;font:bold 16px Arial}
+#armory{z-index:45}
+@media(max-width:390px){#playerHud{width:65vw;gap:5px}#playerNameHud{font-size:11px;padding:4px 6px}#goal{font-size:12px;max-width:66vw}#atk{width:68px;height:68px}#dod{right:88px;width:54px;height:54px}#skill{width:60px;height:60px;right:12px;bottom:calc(94px + env(safe-area-inset-bottom,0px))}#use{width:54px;height:54px;right:84px;bottom:calc(98px + env(safe-area-inset-bottom,0px))}}
+@media(min-width:700px){#atk{right:35px;bottom:35px}#dod{right:125px;bottom:43px}#skill{right:45px;bottom:135px}#use{right:132px;bottom:135px}}
+</style>
+<script>
+// Tek seferlik oyuncu adı ve karakter üstü isim etiketi
+let playerDisplayName='';
+let playerNameTag=null;
+function applyPlayerName(name){
+  playerDisplayName=(name||'Oyuncu').trim().slice(0,16)||'Oyuncu';
+  document.getElementById('playerNameHud').textContent=playerDisplayName;
+  try{localStorage.setItem('df1_player_name',playerDisplayName)}catch(e){}
+  if(typeof P!=='undefined'&&P.g&&typeof label==='function'){
+    if(playerNameTag)P.g.remove(playerNameTag);
+    playerNameTag=label(playerDisplayName);
+    playerNameTag.position.set(0,4.05,0);
+    playerNameTag.scale.set(2.2,.62,1);
+    P.g.add(playerNameTag);
+  }
+}
+let savedPlayerName='';
+try{savedPlayerName=localStorage.getItem('df1_player_name')||''}catch(e){}
+const nameModal=document.getElementById('nameModal');
+const nameInput=document.getElementById('playerNameInput');
+function requestPlayerName(){
+  if(savedPlayerName.trim()){
+    applyPlayerName(savedPlayerName);
+    nameModal.hidden=true;
+  }else{
+    nameModal.hidden=false;
+    document.getElementById('cover').style.display='flex';
+    document.getElementById('menu').hidden=true;
+    setTimeout(()=>nameInput.focus(),100);
+  }
+}
+document.getElementById('savePlayerName').addEventListener('click',()=>{
+  const value=nameInput.value.trim();
+  if(!value){nameInput.focus();nameInput.placeholder='Lütfen bir isim yaz';return}
+  applyPlayerName(value);
+  nameModal.hidden=true;
+  document.getElementById('menu').hidden=false;
+});
+nameInput.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('savePlayerName').click()});
+// İlk yükleme tamamlandığında adı yalnızca bir defa sor.
+setTimeout(requestPlayerName,2750);
+// Oyuncu adı etiketi karakter oluşturulduktan sonra da görünür kalsın.
+const originalLoopRender=R.render.bind(R);
+const nameTagWatch=setInterval(()=>{
+  if(playerDisplayName&&P&&P.g&&!playerNameTag){
+    playerNameTag=label(playerDisplayName);playerNameTag.position.set(0,4.05,0);playerNameTag.scale.set(2.2,.62,1);P.g.add(playerNameTag);
+  }
+  if(playerNameTag){playerNameTag.quaternion.copy(C.quaternion)}
+},120);
+// Ana menüde dükkan: satın alınan geliştirmeler kalıcı kayda yazılır.
+document.getElementById('menuShop').addEventListener('click',()=>{
+  document.getElementById('cover').style.display='none';
+  v2Paused=true;armory.classList.add('open');armoryRefresh();
+});
+const originalCloseArmory=document.getElementById('closeArmory').onclick;
+document.getElementById('closeArmory').onclick=()=>{
+  armory.classList.remove('open');v2Paused=false;
+  if(!run){document.getElementById('cover').style.display='flex';document.getElementById('menu').hidden=false}
+};
+// Başlatma düğmesi isim kaydedilmeden çalışmasın.
+const originalGo=document.getElementById('go').onclick;
+document.getElementById('go').addEventListener('click',e=>{
+  if(!playerDisplayName){e.stopImmediatePropagation();nameModal.hidden=false;document.getElementById('menu').hidden=true;}
+},true);
+</script>
+
+
+<style id="hud-overlap-fix">
+/* HUD yeniden düzeni: oyuncu, can, dayanıklılık ve istatistikler ayrı alanlarda */
+#top{left:10px!important;right:10px!important;top:calc(8px + env(safe-area-inset-top,0px))!important;z-index:5!important}
+#playerHud{display:flex!important;align-items:center!important;gap:6px!important;width:min(62vw,285px)!important;max-width:calc(100vw - 150px)!important}
+#playerNameHud{flex:0 1 auto!important;min-width:0!important;max-width:clamp(66px,25vw,125px)!important;padding:4px 7px!important;font-size:12px!important;line-height:1.15!important}
+#hp{flex:1 1 90px!important;width:auto!important;min-width:78px!important;max-width:155px!important;height:12px!important;margin:0!important}
+#goal{position:fixed!important;top:43px!important;left:10px!important;margin:0!important;max-width:min(58vw,270px)!important;padding:3px 7px!important;font-size:11px!important;line-height:1.25!important;background:#101710d9!important;border:1px solid #c99b4366!important;border-radius:5px!important;z-index:4!important}
+#v2hud{position:fixed!important;left:auto!important;right:10px!important;top:8px!important;width:auto!important;display:block!important;z-index:4!important}
+.hudtop{display:flex!important;gap:4px!important;justify-content:flex-end!important}
+.hudtop>div{box-sizing:border-box!important;min-width:43px!important;padding:4px 6px!important;border-radius:6px!important}
+.hudtop small{font-size:9px!important;line-height:1.1!important}
+.hudtop b{font-size:14px!important;line-height:1.2!important}
+.stamina{position:fixed!important;left:10px!important;top:66px!important;width:min(42vw,155px)!important;font-size:9px!important;line-height:1.2!important;z-index:4!important}
+.stamina i{height:7px!important;margin-top:3px!important}
+.minimap{position:fixed!important;right:10px!important;top:62px!important;width:76px!important;height:76px!important;z-index:3!important}
+#pause{position:fixed!important;left:auto!important;right:10px!important;top:148px!important;width:38px!important;height:38px!important;z-index:6!important}
+@media(max-width:390px){
+ #playerHud{width:58vw!important;max-width:calc(100vw - 145px)!important;gap:4px!important}
+ #playerNameHud{max-width:23vw!important;font-size:10px!important;padding:4px 5px!important}
+ #hp{min-width:70px!important;height:11px!important}
+ .hudtop{gap:3px!important}
+ .hudtop>div{min-width:39px!important;padding:4px 4px!important}
+ .hudtop small{font-size:8px!important}
+ .hudtop b{font-size:12px!important}
+ .minimap{width:68px!important;height:68px!important;top:59px!important;right:8px!important}
+ .stamina{top:63px!important;width:42vw!important}
+ #goal{top:42px!important;max-width:57vw!important;font-size:10px!important}
+ #pause{top:135px!important;right:8px!important}
+}
+@media(min-width:700px){
+ #playerHud{max-width:300px!important}
+ .minimap{width:120px!important;height:120px!important;top:65px!important}
+ .stamina{top:66px!important;width:170px!important}
+ #goal{top:48px!important;max-width:360px!important;font-size:13px!important}
+ #pause{top:145px!important;right:12px!important}
+}
+</style>
+
+
+<style id="separate-game-buttons">
+/* Dokunmatik butonlar: iki ayrı satır, aralarında boşluk */
+#atk,#dod,#skill,#use{position:fixed!important;box-sizing:border-box!important;z-index:7!important;margin:0!important}
+#atk{right:12px!important;bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;width:64px!important;height:64px!important}
+#dod{right:86px!important;bottom:calc(18px + env(safe-area-inset-bottom,0px))!important;width:56px!important;height:56px!important}
+#skill{right:12px!important;bottom:calc(91px + env(safe-area-inset-bottom,0px))!important;width:56px!important;height:56px!important}
+#use{right:86px!important;bottom:calc(94px + env(safe-area-inset-bottom,0px))!important;width:52px!important;height:52px!important}
+#pause{z-index:8!important}
+@media(min-width:700px){
+ #atk{right:28px!important;bottom:28px!important;width:76px!important;height:76px!important}
+ #dod{right:118px!important;bottom:36px!important;width:64px!important;height:64px!important}
+ #skill{right:28px!important;bottom:126px!important;width:64px!important;height:64px!important}
+ #use{right:118px!important;bottom:132px!important;width:58px!important;height:58px!important}
+}
+</style>
+
+</body></html>
